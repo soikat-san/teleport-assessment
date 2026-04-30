@@ -1,0 +1,66 @@
+.custom-date-picker {
+  font-size: 12px;
+}
+
+.custom-date-picker .MuiInputBase-root {
+  height: 28px;
+  font-size: 12px;
+}
+
+.custom-date-picker .MuiInputBase-input {
+  padding: 4px 8px !important;
+  font-size: 12px;
+}
+
+.custom-date-picker .MuiOutlinedInput-notchedOutline {
+  border-color: #cbd5f5;
+}
+
+.custom-date-picker:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #94a3b8;
+}
+
+.custom-date-picker.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #3b82f6;
+}
+
+.MuiPickersPopper-root {
+  z-index: 9999 !important;
+}
+
+.MuiPickersSectionList-root {
+  padding: 0 !important;
+}
+
+.MuiPickersDay-root {
+  font-size: 12px;
+}
+
+.MuiPickersDay-root.Mui-selected {
+  background-color: #3b82f6 !important;
+  color: white;
+}
+
+.MuiPickersDay-today {
+  border: 1px solid #3b82f6;
+}
+
+.MuiPickersCalendarHeader-label {
+  font-size: 13px;
+}
+
+.MuiPickersArrowSwitcher-button {
+  color: #475569;
+}
+
+.MuiButtonBase-root {
+  padding: 3px 0px !important;
+}
+
+.MuiPickersSectionList-sectionContent {
+  font-size: 15px !important;
+}
+
+.MuiSvgIcon-root {
+  font-size: 18px !important;
+}

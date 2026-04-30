@@ -1,0 +1,42 @@
+.custom-time-picker {
+  font-size: 12px;
+}
+
+.custom-time-picker .MuiInputBase-root {
+  height: 28px;
+  font-size: 12px;
+}
+
+.custom-time-picker .MuiInputBase-input {
+  padding: 4px 8px !important;
+  font-size: 12px;
+}
+
+.custom-time-picker .MuiOutlinedInput-notchedOutline {
+  border-color: #cbd5f5;
+}
+
+.custom-time-picker:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #94a3b8;
+}
+
+.custom-time-picker.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #3b82f6;
+}
+
+.MuiPickersPopper-root {
+  z-index: 9999 !important;
+}
+
+.MuiTimeClock-root {
+  font-size: 12px;
+}
+
+.MuiMultiSectionDigitalClock-root {
+  font-size: 12px;
+}
+
+.Mui-selected {
+  background-color: #3b82f6 !important;
+  color: white !important;
+}

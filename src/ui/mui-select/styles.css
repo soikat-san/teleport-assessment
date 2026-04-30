@@ -1,0 +1,17 @@
+.custom-select {
+  font-size: 12px;
+  height: 25px;
+}
+
+.MuiSelect-select {
+  display: flex;
+  align-items: center;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border: 1px solid #e1e2e3;
+}
+
+.MuiPaper-root .MuiList-root .MuiMenuItem-root {
+  padding: 0px 18px !important;
+}
