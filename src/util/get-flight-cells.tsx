@@ -1,5 +1,5 @@
-import type { Column } from "../types/columns";
-import type { Flight } from "../types";
+// import {lazy} from 'react';
+import type { Flight, Column } from "../types";
 
 import SelectCell from "../components/table/cells/select-cell";
 import EditCell from "../components/table/cells/edit-cell";

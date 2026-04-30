@@ -3,7 +3,7 @@ import type { Flight } from "../../../types";
 import type { RowComponentProps } from "react-window";
 import { flightColumns } from "../../../types/columns";
 import { getAlignClass } from "../../../util/get-cell-alignment";
-import { getFlightRowCells } from "../../../util/get-flight-cells.hook";
+import { getFlightRowCells } from "../../../util/get-flight-cells";
 
 type RowData = {
   flights: Flight[];
