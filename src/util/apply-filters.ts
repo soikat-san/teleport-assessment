@@ -1,6 +1,6 @@
+import dayjs from "dayjs";
 import type { Flight } from "../types/flight";
 import type { Filters } from "../types/filters";
-import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 
 dayjs.extend(customParseFormat);

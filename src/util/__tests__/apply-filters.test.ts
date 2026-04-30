@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { applyFiltersAndSearch } from "../apply-filters";
-import type { Flight } from "../types/flight";
-import type { Filters } from "../types/filters";
+import type { Flight } from "../../types/flight";
+import type { Filters } from "../../types/filters";
 
 const flights: Flight[] = [
   {

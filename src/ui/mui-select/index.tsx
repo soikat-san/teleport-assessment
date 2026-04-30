@@ -1,6 +1,5 @@
 import "./styles.css";
 import React, { lazy } from "react";
-import type { SelectChangeEvent } from "@mui/material/Select";
 
 const Box = lazy(() => import("@mui/material/Box"));
 const Select = lazy(() => import("@mui/material/Select"));
@@ -30,7 +29,13 @@ const CustomSelect = ({
 }: Props) => {
   const labelId = React.useId();
 
-  const handleChange = (event: SelectChangeEvent) => {
+  const handleChange = (
+    event:
+      | React.ChangeEvent<HTMLInputElement>
+      | {
+          target: { value: unknown; name: string };
+        },
+  ) => {
     onChange(event.target.value as string);
   };
 
@@ -47,17 +52,17 @@ const CustomSelect = ({
           displayEmpty
           className="custom-select"
           renderValue={(selected) => {
-            if (!selected) {
+            const val = selected as string;
+
+            if (!val) {
               return (
                 <span className="text-gray-400 text-sm">{placeholder}</span>
               );
             }
 
-            const selectedOption = options.find(
-              (opt) => opt.value === selected,
-            );
+            const selectedOption = options.find((opt) => opt.value === val);
 
-            return selectedOption?.label || selected;
+            return selectedOption?.label || val;
           }}
           MenuProps={{
             slotProps: {

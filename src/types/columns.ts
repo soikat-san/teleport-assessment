@@ -1,7 +1,7 @@
-import type { Flight } from "../types";
+import type { Flight } from "../types/flight";
 
 export type Column<T> = {
-  key: keyof T;
+  key: keyof T | string;
   label: string;
   width: number;
   align?: "left" | "center" | "right";

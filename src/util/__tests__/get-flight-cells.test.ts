@@ -1,7 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { getFlightRowCells } from "../get-flight-cells";
-import type { Flight, Column } from "../../types";
+import type { Flight } from "../../types/flight";
+import type { Column } from "../../types/columns";
 
 const baseFlight: Flight = {
   id: "1",
@@ -37,8 +38,10 @@ const baseParams = {
   toggleStatus: vi.fn<(id: string) => void>(),
   deleteFlight: vi.fn<(id: string) => void>(),
   startEdit: vi.fn<(flight: Flight) => void>(),
-  updateEditingField:
-    vi.fn<(key: keyof Flight, value: Partial<Flight>) => void>(),
+  updateEditingField: vi.fn() as unknown as <K extends keyof Flight>(
+    key: K,
+    value: Flight[K],
+  ) => void,
   saveEdit: vi.fn<() => void>(),
   cancelEdit: vi.fn<() => void>(),
   editing: { id: null, values: {} },

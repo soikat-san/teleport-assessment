@@ -1,11 +1,12 @@
 import { lazy } from "react";
 import { List } from "react-window";
-import type { Flight, Filters } from "../../types";
+import type { Flight } from "../../types/flight";
+import type { Filters } from "../../types/filters";
 import { flightColumns } from "../../types/columns";
 import { useVisibleFlights } from "../../hooks/flights-filter.hook";
 
+import FlightRow from "./row";
 const NoData = lazy(() => import("./nodata"));
-const FlightRow = lazy(() => import("./row"));
 const FlightHeader = lazy(() => import("./header"));
 
 type Props = {
@@ -25,7 +26,10 @@ type Props = {
   savingIds: Set<string>;
   errorId: string | null;
   startEdit: (flight: Flight) => void;
-  updateEditingField: (key: keyof Flight, value: Partial<Flight>) => void;
+  updateEditingField: <K extends keyof Flight>(
+    key: K,
+    value: Flight[K],
+  ) => void;
   saveEdit: () => void;
   cancelEdit: () => void;
 };

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import { useFlights } from "../flights.hook";
-import type { Flight } from "../../types";
+import type { Flight } from "../../types/flight";
 
 const mockFlights: Flight[] = [
   {

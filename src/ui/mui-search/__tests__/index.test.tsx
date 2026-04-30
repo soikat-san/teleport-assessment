@@ -30,7 +30,7 @@ vi.mock("@mui/material/TextField", () => {
           placeholder={placeholder}
           onChange={(e) => onChange({ target: { value: e.target.value } })}
         />
-        {/* expose endAdornment so we can assert it's rendered */}
+
         <div data-testid="adornment">{slotProps?.input?.endAdornment}</div>
       </div>
     ),
@@ -82,7 +82,6 @@ describe("SearchBar", () => {
   it("renders search icon inside adornment", async () => {
     renderWithSuspense(<SearchBar value="" onChange={() => {}} />);
 
-    // wait for lazy to resolve
     await screen.findByTestId("input");
 
     expect(screen.getByTestId("input-adornment")).toBeInTheDocument();

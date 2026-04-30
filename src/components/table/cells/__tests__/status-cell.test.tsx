@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { Suspense } from "react";
 import StatusCell from "../status-cell";
-import type { Flight } from "../../../../types";
+import type { Flight } from "../../../../types/flight";
 
 vi.mock("../../../../ui/mui-select", () => ({
   default: ({

@@ -1,5 +1,5 @@
-// import {lazy} from 'react';
-import type { Flight, Column } from "../types";
+import type { Flight } from "../types/flight";
+import type { Column } from "../types/columns";
 
 import SelectCell from "../components/table/cells/select-cell";
 import EditCell from "../components/table/cells/edit-cell";
@@ -24,7 +24,10 @@ type Params = {
   saveEdit: () => void;
   cancelEdit: () => void;
   startEdit: (flight: Flight) => void;
-  updateEditingField: (key: keyof Flight, value: Partial<Flight>) => void;
+  updateEditingField: <K extends keyof Flight>(
+    key: K,
+    value: Flight[K],
+  ) => void;
 };
 
 export const getFlightRowCells = ({
@@ -79,7 +82,9 @@ export const getFlightRowCells = ({
           flight={flight}
           isEditing={isEditing}
           value={editing.values.status as string}
-          onChange={(val) => updateEditingField("status", val)}
+          onChange={(val) =>
+            updateEditingField("status", val as Flight["status"])
+          }
           onToggle={() => toggleStatus(flight.id)}
         />
       );
@@ -104,7 +109,7 @@ export const getFlightRowCells = ({
               : (flight[col.key] as string)
           }
           isEditing={isEditing}
-          onChange={(val) => updateEditingField(col.key, val)}
+          onChange={(val) => updateEditingField(col.key as "std" | "sta", val)}
         />
       );
     }
@@ -118,7 +123,9 @@ export const getFlightRowCells = ({
               : (flight[col.key] as string)
           }
           isEditing={isEditing}
-          onChange={(val) => updateEditingField(col.key, val)}
+          onChange={(val) =>
+            updateEditingField(col.key as "startDate" | "endDate", val)
+          }
         />
       );
     }

@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import type { Flight } from "../types";
+import type { Flight } from "../types/flight";
 import dayjs from "dayjs";
 
 export const useFlights = (initialFlights: Flight[]) => {
@@ -85,12 +85,15 @@ export const useFlights = (initialFlights: Flight[]) => {
     setErrorId(null);
   }, []);
 
-  const updateEditingField = useCallback((key: keyof Flight, value: string) => {
-    setEditing((prev) => ({
-      ...prev,
-      values: { ...prev.values, [key]: value },
-    }));
-  }, []);
+  const updateEditingField = useCallback(
+    <K extends keyof Flight>(key: K, value: Flight[K]) => {
+      setEditing((prev) => ({
+        ...prev,
+        values: { ...prev.values, [key]: value },
+      }));
+    },
+    [],
+  );
 
   const cancelEdit = useCallback(() => {
     setEditing({ id: null, values: {} });

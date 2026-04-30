@@ -56,7 +56,6 @@ vi.mock("@mui/material/Select", () => ({
         {children}
       </select>
 
-      {/* simulate renderValue */}
       <div data-testid="render-value">
         {renderValue ? renderValue(value) : value}
       </div>

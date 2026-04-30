@@ -2,22 +2,19 @@ import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { Suspense } from "react";
 import VirtualizedTable from "../index";
-import type { Flight } from "../../../types";
+import type { Flight } from "../../../types/flight";
 import type { Filters } from "../../../types/filters";
 
-// ✅ mock hook
 vi.mock("../../../hooks/flights-filter.hook", () => ({
   useVisibleFlights: vi.fn(),
 }));
 
-// ✅ mock react-window List
 vi.mock("react-window", () => ({
   List: ({ rowCount }: { rowCount: number }) => (
     <div data-testid="list">rows: {rowCount}</div>
   ),
 }));
 
-// ✅ mock lazy components
 vi.mock("../header", () => ({
   default: () => <div data-testid="header">Header</div>,
 }));

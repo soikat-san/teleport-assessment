@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
-import FlightRow from "..";
-import type { Flight } from "../../../../types";
-import type { Column } from "../../../../types";
+import FlightRow from "../index";
+import type { Flight } from "../../../../types/flight";
+import type { Column } from "../../../../types/columns";
 
 vi.mock("../../../../util/get-flight-cells", () => ({
   getFlightRowCells: vi.fn(),
@@ -14,8 +14,18 @@ vi.mock("../../../../util/get-cell-alignment", () => ({
 
 vi.mock("../../../../types/columns", () => ({
   flightColumns: [
-    { key: "flightNumber", width: 100, align: "left" },
-    { key: "origin", width: 100, align: "left" },
+    {
+      key: "flightNumber",
+      label: "Flight No",
+      width: 100,
+      align: "left",
+    },
+    {
+      key: "origin",
+      label: "Origin",
+      width: 100,
+      align: "left",
+    },
   ] satisfies Column<Flight>[],
 }));
 
@@ -39,6 +49,11 @@ const mockFlight: Flight = {
 const baseProps = {
   index: 0,
   style: {},
+  ariaAttributes: {
+    "aria-posinset": 1,
+    "aria-setsize": 1,
+    role: "listitem" as const,
+  },
   flights: [mockFlight],
   selectedIds: new Set<string>(),
   deletingIds: new Set<string>(),

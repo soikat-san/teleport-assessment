@@ -1,5 +1,6 @@
 import { lazy, useState } from "react";
 import { useFlights } from "./hooks/flights.hook";
+import type { Filters } from "./types/filters";
 import { flights as initialFlights } from "./data/flights";
 
 const Layout = lazy(() => import("./components/layout"));

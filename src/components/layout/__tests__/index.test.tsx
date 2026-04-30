@@ -3,7 +3,6 @@ import { describe, it, expect, vi } from "vitest";
 import { Suspense } from "react";
 import Layout from "..";
 
-// ✅ mock lazy icons
 vi.mock("@mui/icons-material/GitHub", () => ({
   default: () => <svg data-testid="github-icon" />,
 }));
@@ -12,7 +11,6 @@ vi.mock("@mui/icons-material/LinkedIn", () => ({
   default: () => <svg data-testid="linkedin-icon" />,
 }));
 
-// helper
 const renderWithSuspense = (ui: React.ReactElement) =>
   render(<Suspense fallback={<div>loading</div>}>{ui}</Suspense>);
 

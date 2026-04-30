@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import type { Flight } from "../../types";
+import type { Flight } from "../../../types/flight";
 
 const CancelIcon = lazy(() => import("@mui/icons-material/Cancel"));
 const SaveAsIcon = lazy(() => import("@mui/icons-material/SaveAs"));

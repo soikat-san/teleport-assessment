@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import type { Flight } from "../../types";
+import type { Flight } from "../../../types/flight";
 const CustomSelect = lazy(() => import("../../../ui/mui-select"));
 
 type Props = {

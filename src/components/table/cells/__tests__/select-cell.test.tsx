@@ -53,6 +53,6 @@ describe("SelectCell", () => {
 
     await user.click(checkbox);
 
-    expect(onChange).not.toHaveBeenCalled(); // ✅ works
+    expect(onChange).not.toHaveBeenCalled();
   });
 });

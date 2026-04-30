@@ -31,12 +31,12 @@ function FlightFilters({ search, setSearch, filters, setFilters }: Props) {
       <SearchBar value={search} onChange={setSearch} />
 
       <DateRangeFilter
-        value={filters.dateRange}
+        value={filters.dateRange ?? { from: null, to: null }}
         onChange={(v) => setFilters({ ...filters, dateRange: v })}
       />
 
       <DaysFilter
-        value={filters.daysOfOperation}
+        value={filters.daysOfOperation ?? []}
         onChange={(v) => setFilters({ ...filters, daysOfOperation: v })}
       />
 

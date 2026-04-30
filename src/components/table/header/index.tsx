@@ -1,6 +1,6 @@
 import { lazy } from "react";
-import type { Column } from "../../../types/columns";
 import type { Flight } from "../../../types/flight";
+import type { Column } from "../../../types/columns";
 import { getAlignClass } from "../../../util/get-cell-alignment";
 
 const CircularProgress = lazy(() => import("@mui/material/CircularProgress"));
