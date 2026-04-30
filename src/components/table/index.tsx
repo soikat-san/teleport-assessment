@@ -70,27 +70,28 @@ function VirtualizedTable({
           />
 
           {visibleFlights.length > 0 ? (
-            <List
-              style={{ height: 750, width: "100%" }}
-              rowComponent={FlightRow}
-              rowCount={visibleFlights.length}
-              rowHeight={56}
-              rowProps={{
-                flights: visibleFlights,
-                selectedIds,
-                deletingIds,
-                toggleStatus,
-                deleteFlight,
-                toggleSelect,
-                editing,
-                savingIds,
-                errorId,
-                startEdit,
-                updateEditingField,
-                saveEdit,
-                cancelEdit,
-              }}
-            />
+            <div className="h-[calc(100vh-300px)] md:h-[calc(100vh-220px)]">
+              <List
+                rowComponent={FlightRow}
+                rowCount={visibleFlights.length}
+                rowHeight={56}
+                rowProps={{
+                  flights: visibleFlights,
+                  selectedIds,
+                  deletingIds,
+                  toggleStatus,
+                  deleteFlight,
+                  toggleSelect,
+                  editing,
+                  savingIds,
+                  errorId,
+                  startEdit,
+                  updateEditingField,
+                  saveEdit,
+                  cancelEdit,
+                }}
+              />
+            </div>
           ) : (
             <NoData />
           )}

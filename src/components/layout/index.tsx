@@ -7,14 +7,16 @@ function Layout({ children }: { children: React.ReactNode }) {
   return (
     <main className="min-h-screen flex flex-col p-2">
       <header className="bg-gray-800 text-white p-4 rounded-lg flex items-center justify-between">
-        <p className="text-lg font-semibold italic">Teleport Assessment</p>
-        <p className="text-md font-normal italic">
+        <p className="text-xs md:text-lg font-semibold italic">
+          Teleport Assessment
+        </p>
+        <p className="text-xs md:text-md font-normal italic">
           Flight Schedule Management System
         </p>
       </header>
       <section className="flex-1">{children}</section>
       <footer className="bg-gray-800 text-white p-4 rounded-lg flex items-center justify-between">
-        <p className="text-sm font-thin">By, Soikat Chakrabarty</p>
+        <p className="text-xs md:text-sm font-thin">By, Soikat Chakrabarty</p>
         <div className="flex items-center gap-2">
           <Link
             target="_blank"

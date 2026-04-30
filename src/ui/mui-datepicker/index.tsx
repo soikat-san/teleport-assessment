@@ -9,18 +9,21 @@ type Props = {
   value?: string;
   onChange: (value: string) => void;
   format?: string;
+  minDate?: string;
 };
 
 const CustomDatePicker = ({
   value,
   onChange,
   format = "DD/MM/YYYY",
+  minDate,
 }: Props) => {
   return (
     <DatePicker
       className="custom-date-picker"
       format={format}
       value={value ? dayjs(value, format) : null}
+      minDate={minDate ? dayjs(minDate, format) : undefined}
       onChange={(newValue: Dayjs | null) => {
         if (newValue) {
           onChange(newValue.format(format));

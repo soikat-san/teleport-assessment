@@ -21,6 +21,7 @@ const DateRangeFilter = ({ value, onChange }: Props) => {
         <p className="text-sm font-bold text-gray-700 pb-1">End Date</p>
         <CustomDatePicker
           value={value.to || ""}
+          minDate={value.from || undefined}
           onChange={(v) => onChange({ ...value, to: v })}
         />
       </div>

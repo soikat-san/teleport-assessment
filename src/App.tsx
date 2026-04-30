@@ -38,7 +38,7 @@ function App() {
   return (
     <Layout>
       <section className="grid grid-cols-12 gap-4">
-        <section className="col-span-3">
+        <section className="col-span-12  md:col-span-3">
           <FlightFilters
             search={search}
             setSearch={setSearch}
@@ -47,7 +47,7 @@ function App() {
           />
         </section>
 
-        <section className="col-span-9">
+        <section className="col-span-12  md:col-span-9">
           <VirtualizedTable
             flights={flights}
             filters={filters}
